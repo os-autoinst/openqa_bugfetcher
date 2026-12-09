@@ -1,10 +1,13 @@
----
 extends: default
+ignore-from-file: [.gitignore, .yamlignore]
+
 rules:
   line-length:
     max: 160
+  document-start: disable
   indentation:
-    indent-sequences: whatever
+    indent-sequences: true
+    spaces: 2
 
   # Allows aligning subsequent lines with [] sequences
   brackets:
@@ -12,9 +15,11 @@ rules:
     max-spaces-inside: -1
   commas:
     max-spaces-after: -1
+
   # Allows aligning key value pairs
   colons:
     max-spaces-after: -1
 
-  # don't warn about using yes/no etc.
-  truthy: disable
+  truthy:
+    allowed-values: ['true', 'false']
+    check-keys: false
